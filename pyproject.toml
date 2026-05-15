@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contextcarry"
+version = "0.1.0"
+description = "Persistent project knowledge graph from AI coding tool sessions"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "ContextCarry", email = "contextcarry@example.com"}
+]
+keywords = ["ai", "knowledge-graph", "context", "claude", "cursor", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Tools",
+]
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.5.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "watchdog>=3.0.0",
+    "networkx>=3.2.0",
+    "sentence-transformers>=2.2.0",
+    "tiktoken>=0.5.0",
+    "python-multipart>=0.0.6",
+    "aiofiles>=23.2.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[project.scripts]
+contextcarry = "contextcarry.cli:main"
+cc = "contextcarry.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/contextcarry/contextcarry"
+Repository = "https://github.com/contextcarry/contextcarry"
+Issues = "https://github.com/contextcarry/contextcarry/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["contextcarry*"]
+exclude = ["tests*", "docs*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312']
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
