@@ -113,7 +113,7 @@ ContextCarry reads every AI response and classifies knowledge into five node typ
 
 **Mistakes** capture what went wrong and what to avoid — phrases like "doesn't work because", "the issue was", "avoid", and "don't use X because" signal a hard-won lesson. These are surfaced prominently so the AI doesn't repeat past errors.
 
-**Conventions** capture evolving team standards — phrases like "always", "from now on", "convention is", and "we should always" indicate a rule being established. These complement your RuleSync `RULES.yaml` with session-specific context.
+**Conventions** capture evolving team standards — phrases like "always", "from now on", "convention is", and "we should always" indicate a rule being established. These give the AI session-specific context about how the team works.
 
 **Work in Progress** captures open threads — phrases like "still need to", "next step is", "I've started", and "partially done" indicate incomplete work. These help the AI pick up mid-task without losing orientation.
 
